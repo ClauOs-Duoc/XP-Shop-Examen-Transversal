@@ -31,7 +31,7 @@ public class Imagen {
     private String nombreImagen;
 
     @ManyToOne
-    @JoinColumn(name = "producto")
+    @JoinColumn(name = "producto_id")
     private Producto producto;
     
 }

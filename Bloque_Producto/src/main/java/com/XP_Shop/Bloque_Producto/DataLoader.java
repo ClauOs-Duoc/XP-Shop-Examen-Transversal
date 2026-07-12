@@ -46,7 +46,7 @@ public class DataLoader implements CommandLineRunner{
 
     @Override
     public void run(String... args) throws Exception{
-        Faker faker = new Faker();
+    Faker faker = new Faker();
 
         for (int i = 0; i < 3; i++) {
             Categorias categorias = new Categorias();
@@ -54,14 +54,13 @@ public class DataLoader implements CommandLineRunner{
             List<Categoria> categorias1 = new ArrayList<>();
             List<Producto> productos1 = new ArrayList<>();
 
-            categorias.setIdCategorias(i);
             categorias.setCategoria(categorias1);
             categorias.setProducto(productos1);
+            categorias = categoriasRepository.save(categorias);
 
             Categoria categoria = new Categoria();
 
-            categoria.setIdCategoria(i);
-            categoria.setNombreCategoria(faker.company().name());
+            categoria.setNombreCategoria(faker.commerce().department());
             categoria.setCategorias(categorias);
 
             categoriaRepository.save(categoria);
@@ -73,97 +72,80 @@ public class DataLoader implements CommandLineRunner{
             List<Categoria> categorias1 = new ArrayList<>();
             List<Producto> productos1 = new ArrayList<>();
 
-            categorias.setIdCategorias(i);
             categorias.setCategoria(categorias1);
             categorias.setProducto(productos1);
 
             categoriasRepository.save(categorias);
         }
 
-        for (int i = 0; i < 3; i++) {
-            Imagen imagen = new Imagen();
-            Producto producto = new Producto();
-
-            imagen.setIdImagen(i);
-            imagen.setNombreImagen(faker.animal().name());
-            imagen.setProducto(producto);
-
-            imagenRepository.save(imagen);
-        }
-
+        List<Marcas> marcasGuardadas = new ArrayList<>();
         for (int i = 0; i < 3; i++) {
             Marcas marcas = new Marcas();
 
             List<Marca> marcas1 = new ArrayList<>();
             List<Producto> productos1 = new ArrayList<>();
 
-            marcas.setIdMarcas(i);
             marcas.setMarcas(marcas1);
             marcas.setProductos(productos1);
 
-            marcasRepository.save(marcas);
+            marcas = marcasRepository.save(marcas);
+            marcasGuardadas.add(marcas);
 
             Marca marca = new Marca();
 
-            marca.setIdMarca(i);
-            marca.setNombreMarca(faker.company().name());
+            marca.setNombreMarca(faker.commerce().brand());
             marca.setMarcas(marcas);
 
             marcaRepository.save(marca);
         }
 
+        List<Categorias> categoriasGuardadas = new ArrayList<>();
         for (int i = 0; i < 3; i++) {
             Marcas marcas = new Marcas();
 
             List<Marca> marcas1 = new ArrayList<>();
             List<Producto> productos1 = new ArrayList<>();
 
-            marcas.setIdMarcas(i);
             marcas.setMarcas(marcas1);
             marcas.setProductos(productos1);
 
             marcasRepository.save(marcas);
+
+            Categorias categorias = new Categorias();
+            List<Categoria> categorias1 = new ArrayList<>();
+            List<Producto> productosCat = new ArrayList<>();
+            categorias.setCategoria(categorias1);
+            categorias.setProducto(productosCat);
+            categorias = categoriasRepository.save(categorias);
+            categoriasGuardadas.add(categorias);
+        }
+
+        List<Productos> productosGuardados = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            Productos productos = new Productos();
+            List<Producto> productos1 = new ArrayList<>();
+            productos.setProducto(productos1);
+            productos.setId_detalleBoletas(6);
+            productos = productosRepository.save(productos);
+            productosGuardados.add(productos);
         }
 
         for (int i = 0; i < 3; i++) {
+            Imagen imagen = new Imagen();
             Producto producto = new Producto();
-            Marcas marcas = new Marcas();
-            Categorias categorias = new Categorias();
-
-            List<Imagen> imagenes = new ArrayList<>();
-
-            categorias.setIdCategorias(i);
-            categorias.setCategoria(null);
-            categorias.setProducto(null);
-
-            marcas.setIdMarcas(i);
-            marcas.setMarcas(null);
-            marcas.setProductos(null);
-
-            producto.setIdProducto(i);
-            producto.setNombreProducto(faker.book().title());
+            producto.setNombreProducto(faker.commerce().productName());
             producto.setPrecio(342859.0);
             producto.setDescripcionProducto(faker.famousLastWords().lastWords());
             producto.setStock(631);
-            producto.setMarcas(marcas);
-            producto.setCategorias(categorias);
-            producto.setProductos(null);
-            producto.setImagenes(imagenes);
+            producto.setMarcas(marcasGuardadas.get(i));
+            producto.setCategorias(categoriasGuardadas.get(i));
+            producto.setProductos(productosGuardados.get(i));
+            producto.setImagenes(new ArrayList<>());
+            producto = productoRepository.save(producto);
 
-            productoRepository.save(producto);
+            imagen.setNombreImagen(faker.animal().name());
+            imagen.setProducto(producto);
+            imagenRepository.save(imagen);
         }
-
-        for (int i = 0; i < 3; i++) {
-            Productos productos = new Productos();
-
-            List<Producto> productos1 = new ArrayList<>();
-
-            productos.setIdProductos(i);
-            productos.setProducto(productos1);
-            productos.setId_detalleBoletas(6);
-
-            productosRepository.save(productos);
-        }
-    } 
-
+    }
 }
