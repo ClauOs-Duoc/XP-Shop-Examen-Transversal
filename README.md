@@ -51,3 +51,5 @@ los puertos son los siguientes:
 http://localhost:8081/doc/swagger-ui/index.html
 http://localhost:8082/doc/swagger-ui/index.html
 http://localhost:8083/doc/swagger-ui/index.html
+
+Adicion del docker al proyecto para el examen transversal de la materia de Fullstack
